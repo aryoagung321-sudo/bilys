@@ -24,7 +24,9 @@
   "files": [
     "lib/**/*",
     "WAProto/**/*",
-    "engine-requirements.js"
+    "engine-requirements.js",
+    "scripts/**/*",
+    "test/**/*"
   ],
   "scripts": {
     "build:all": "tsc && typedoc",
@@ -39,8 +41,12 @@
     "prepare": "",
     "preinstall": "node ./engine-requirements.js",
     "release": "release-it",
-    "test": "node scripts/smoke.mjs",
-    "test:smoke": "node scripts/smoke.mjs"
+    "test": "node --test test/smoke.test.mjs test/transports.test.mjs test/features.test.mjs test/proto.test.mjs",
+    "test:smoke": "node --test test/smoke.test.mjs",
+    "test:transports": "node --test test/transports.test.mjs",
+    "test:features": "node --test test/features.test.mjs",
+    "test:proto": "node --test test/proto.test.mjs",
+    "test:all": "node --test test/smoke.test.mjs test/transports.test.mjs test/features.test.mjs test/proto.test.mjs"
   },
   "dependencies": {
     "@cacheable/node-cache": "^1.4.0",
